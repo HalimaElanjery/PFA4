@@ -1,0 +1,828 @@
+{
+  "generated_at": "2026-06-12T03:00:34.542259",
+  "dataset": "D:\\pfa4\\pfa_sentiment\\data\\processed\\clean_dataset.csv",
+  "samples_per_class": 100,
+  "total_samples": 300,
+  "api_available": true,
+  "model_metrics": {
+    "accuracy": 0.93,
+    "precision_weighted": 0.9304124744458252,
+    "recall_weighted": 0.93,
+    "f1_weighted": 0.9298755093311721,
+    "precision_macro": 0.9304124744458252,
+    "recall_macro": 0.93,
+    "f1_macro": 0.9298755093311722,
+    "confusion_matrix": [
+      [
+        90,
+        4,
+        6
+      ],
+      [
+        2,
+        96,
+        2
+      ],
+      [
+        3,
+        4,
+        93
+      ]
+    ],
+    "classification_report": {
+      "Negative": {
+        "precision": 0.9473684210526315,
+        "recall": 0.9,
+        "f1-score": 0.9230769230769231,
+        "support": 100.0
+      },
+      "Neutral": {
+        "precision": 0.9230769230769231,
+        "recall": 0.96,
+        "f1-score": 0.9411764705882353,
+        "support": 100.0
+      },
+      "Positive": {
+        "precision": 0.9207920792079208,
+        "recall": 0.93,
+        "f1-score": 0.9253731343283582,
+        "support": 100.0
+      },
+      "accuracy": 0.93,
+      "macro avg": {
+        "precision": 0.9304124744458252,
+        "recall": 0.93,
+        "f1-score": 0.9298755093311722,
+        "support": 300.0
+      },
+      "weighted avg": {
+        "precision": 0.9304124744458252,
+        "recall": 0.93,
+        "f1-score": 0.9298755093311721,
+        "support": 300.0
+      }
+    }
+  },
+  "api_metrics": {
+    "accuracy": 0.93,
+    "precision_weighted": 0.9304124744458252,
+    "recall_weighted": 0.93,
+    "f1_weighted": 0.9298755093311721,
+    "precision_macro": 0.9304124744458252,
+    "recall_macro": 0.93,
+    "f1_macro": 0.9298755093311722,
+    "confusion_matrix": [
+      [
+        90,
+        4,
+        6
+      ],
+      [
+        2,
+        96,
+        2
+      ],
+      [
+        3,
+        4,
+        93
+      ]
+    ],
+    "classification_report": {
+      "Negative": {
+        "precision": 0.9473684210526315,
+        "recall": 0.9,
+        "f1-score": 0.9230769230769231,
+        "support": 100.0
+      },
+      "Neutral": {
+        "precision": 0.9230769230769231,
+        "recall": 0.96,
+        "f1-score": 0.9411764705882353,
+        "support": 100.0
+      },
+      "Positive": {
+        "precision": 0.9207920792079208,
+        "recall": 0.93,
+        "f1-score": 0.9253731343283582,
+        "support": 100.0
+      },
+      "accuracy": 0.93,
+      "macro avg": {
+        "precision": 0.9304124744458252,
+        "recall": 0.93,
+        "f1-score": 0.9298755093311722,
+        "support": 300.0
+      },
+      "weighted avg": {
+        "precision": 0.9304124744458252,
+        "recall": 0.93,
+        "f1-score": 0.9298755093311721,
+        "support": 300.0
+      }
+    }
+  },
+  "api_model_agreement_rate": 1.0,
+  "error_analysis": {
+    "top_confusions": [
+      {
+        "true": "Negative",
+        "predicted": "Positive",
+        "count": 6
+      },
+      {
+        "true": "Positive",
+        "predicted": "Neutral",
+        "count": 4
+      },
+      {
+        "true": "Negative",
+        "predicted": "Neutral",
+        "count": 4
+      },
+      {
+        "true": "Positive",
+        "predicted": "Negative",
+        "count": 3
+      },
+      {
+        "true": "Neutral",
+        "predicted": "Positive",
+        "count": 2
+      },
+      {
+        "true": "Neutral",
+        "predicted": "Negative",
+        "count": 2
+      }
+    ]
+  },
+  "correct_examples": [
+    {
+      "text": "when your husband texts you let you know that dinner will cooked and ready the time you get home from workwhat did deserve this amazing man",
+      "true_label": 1,
+      "true_name": "Positive",
+      "model_pred": 1,
+      "model_name": "Positive",
+      "api_pred": 1,
+      "api_name": "Positive",
+      "model_correct": true,
+      "api_correct": true,
+      "model_api_match": true
+    },
+    {
+      "text": "they will make about modi and rahul problem solved",
+      "true_label": 0,
+      "true_name": "Neutral",
+      "model_pred": 0,
+      "model_name": "Neutral",
+      "api_pred": 0,
+      "api_name": "Neutral",
+      "model_correct": true,
+      "api_correct": true,
+      "model_api_match": true
+    },
+    {
+      "text": "yeah woke this morning check the news fucking bjp fucking bullshit fuck modi left front will rise again",
+      "true_label": -1,
+      "true_name": "Negative",
+      "model_pred": -1,
+      "model_name": "Negative",
+      "api_pred": -1,
+      "api_name": "Negative",
+      "model_correct": true,
+      "api_correct": true,
+      "model_api_match": true
+    },
+    {
+      "text": "drdo exchief mission shakti upa didn give nod but modi had the courage thanks",
+      "true_label": 1,
+      "true_name": "Positive",
+      "model_pred": 1,
+      "model_name": "Positive",
+      "api_pred": 1,
+      "api_name": "Positive",
+      "model_correct": true,
+      "api_correct": true,
+      "model_api_match": true
+    },
+    {
+      "text": "chowkidar modi honest claimed then why modi protecting urban dacoit builder mafia any answers greed modi ruined lakhs families shame",
+      "true_label": 1,
+      "true_name": "Positive",
+      "model_pred": 1,
+      "model_name": "Positive",
+      "api_pred": 1,
+      "api_name": "Positive",
+      "model_correct": true,
+      "api_correct": true,
+      "model_api_match": true
+    },
+    {
+      "text": "the majority christians and muslims this areathey think that modi kafir and enemy but rahul their mama",
+      "true_label": 0,
+      "true_name": "Neutral",
+      "model_pred": 0,
+      "model_name": "Neutral",
+      "api_pred": 0,
+      "api_name": "Neutral",
+      "model_correct": true,
+      "api_correct": true,
+      "model_api_match": true
+    },
+    {
+      "text": "the chief claimed the bjp had interest development and was spreading lies its the time face voters",
+      "true_label": 0,
+      "true_name": "Neutral",
+      "model_pred": 0,
+      "model_name": "Neutral",
+      "api_pred": 0,
+      "api_name": "Neutral",
+      "model_correct": true,
+      "api_correct": true,
+      "model_api_match": true
+    },
+    {
+      "text": "air india withdraws boarding passes after criticism over pictures modi gujarat them",
+      "true_label": 0,
+      "true_name": "Neutral",
+      "model_pred": 0,
+      "model_name": "Neutral",
+      "api_pred": 0,
+      "api_name": "Neutral",
+      "model_correct": true,
+      "api_correct": true,
+      "model_api_match": true
+    },
+    {
+      "text": "china korea and japan only criminals tattoo buddhas their body and they aren allowed many establishments swimming pools saunas spas etc you never plan visiting ",
+      "true_label": 1,
+      "true_name": "Positive",
+      "model_pred": 1,
+      "model_name": "Positive",
+      "api_pred": 1,
+      "api_name": "Positive",
+      "model_correct": true,
+      "api_correct": true,
+      "model_api_match": true
+    },
+    {
+      "text": "mere lakh kidr hai",
+      "true_label": -1,
+      "true_name": "Negative",
+      "model_pred": -1,
+      "model_name": "Negative",
+      "api_pred": -1,
+      "api_name": "Negative",
+      "model_correct": true,
+      "api_correct": true,
+      "model_api_match": true
+    },
+    {
+      "text": "this funny modi govt trying hard win elections releasing movies but think are wise enough know that",
+      "true_label": 1,
+      "true_name": "Positive",
+      "model_pred": 1,
+      "model_name": "Positive",
+      "api_pred": 1,
+      "api_name": "Positive",
+      "model_correct": true,
+      "api_correct": true,
+      "model_api_match": true
+    },
+    {
+      "text": "you should ask your commissioner arrest modi send him now",
+      "true_label": -1,
+      "true_name": "Negative",
+      "model_pred": -1,
+      "model_name": "Negative",
+      "api_pred": -1,
+      "api_name": "Negative",
+      "model_correct": true,
+      "api_correct": true,
+      "model_api_match": true
+    },
+    {
+      "text": "yes sir people should compell congress party submit written apology nation for misleading world about called hindu terror bharat modi amit shah",
+      "true_label": 0,
+      "true_name": "Neutral",
+      "model_pred": 0,
+      "model_name": "Neutral",
+      "api_pred": 0,
+      "api_name": "Neutral",
+      "model_correct": true,
+      "api_correct": true,
+      "model_api_match": true
+    },
+    {
+      "text": "you see through the propaganda you should find that the real purpose democracy allowing peaceful divide the wealth competing aristocrats the main aim stop peopl",
+      "true_label": 1,
+      "true_name": "Positive",
+      "model_pred": 1,
+      "model_name": "Positive",
+      "api_pred": 1,
+      "api_name": "Positive",
+      "model_correct": true,
+      "api_correct": true,
+      "model_api_match": true
+    },
+    {
+      "text": "modi went state where his party had finished th precious lok sabha election that trying shore support not going state where your party strong and chose safe sea",
+      "true_label": 1,
+      "true_name": "Positive",
+      "model_pred": 1,
+      "model_name": "Positive",
+      "api_pred": 1,
+      "api_name": "Positive",
+      "model_correct": true,
+      "api_correct": true,
+      "model_api_match": true
+    }
+  ],
+  "wrong_examples": [
+    {
+      "text": "whatever meant said absolute rubbish people are not anti modi just because they like congress there agarian crisis unemployment problem communal tensions issues",
+      "true_label": 1,
+      "true_name": "Positive",
+      "model_pred": 0,
+      "model_name": "Neutral",
+      "api_pred": 0,
+      "api_name": "Neutral",
+      "model_correct": false,
+      "api_correct": false,
+      "model_api_match": true
+    },
+    {
+      "text": "haven changed bit followed the script word word for years his election cries gujarat included blaming speaking foul about pakistan garner votes and has just rep",
+      "true_label": -1,
+      "true_name": "Negative",
+      "model_pred": 0,
+      "model_name": "Neutral",
+      "api_pred": 0,
+      "api_name": "Neutral",
+      "model_correct": false,
+      "api_correct": false,
+      "model_api_match": true
+    },
+    {
+      "text": "has been stripped starkly nacked not leaving even its under cloth promising modi even scapegoat the post governor could reserved for its chief",
+      "true_label": 0,
+      "true_name": "Neutral",
+      "model_pred": 1,
+      "model_name": "Positive",
+      "api_pred": 1,
+      "api_name": "Positive",
+      "model_correct": false,
+      "api_correct": false,
+      "model_api_match": true
+    },
+    {
+      "text": "well really stands for pagal modi should stand for master destroying india too",
+      "true_label": 0,
+      "true_name": "Neutral",
+      "model_pred": -1,
+      "model_name": "Negative",
+      "api_pred": -1,
+      "api_name": "Negative",
+      "model_correct": false,
+      "api_correct": false,
+      "model_api_match": true
+    },
+    {
+      "text": "before modi rule governments had vested interest poverty illiteracy masses public money was eaten rulers the day",
+      "true_label": 0,
+      "true_name": "Neutral",
+      "model_pred": -1,
+      "model_name": "Negative",
+      "api_pred": -1,
+      "api_name": "Negative",
+      "model_correct": false,
+      "api_correct": false,
+      "model_api_match": true
+    },
+    {
+      "text": "one has taken the theka defeating bjp secularism theka sirf muslims lia hai kya from are voting defeat bjp see what has happened our nos has been fall since the",
+      "true_label": -1,
+      "true_name": "Negative",
+      "model_pred": 0,
+      "model_name": "Neutral",
+      "api_pred": 0,
+      "api_name": "Neutral",
+      "model_correct": false,
+      "api_correct": false,
+      "model_api_match": true
+    },
+    {
+      "text": "this election dmk bjp agreed contest like thisjoin after the election this the strategy suspect both have agreed gain the anti modi wave and also get the suppor",
+      "true_label": 1,
+      "true_name": "Positive",
+      "model_pred": 0,
+      "model_name": "Neutral",
+      "api_pred": 0,
+      "api_name": "Neutral",
+      "model_correct": false,
+      "api_correct": false,
+      "model_api_match": true
+    },
+    {
+      "text": "was the one who issued death threats modi now playing victim",
+      "true_label": -1,
+      "true_name": "Negative",
+      "model_pred": 0,
+      "model_name": "Neutral",
+      "api_pred": 0,
+      "api_name": "Neutral",
+      "model_correct": false,
+      "api_correct": false,
+      "model_api_match": true
+    },
+    {
+      "text": "scientists announce this what will modi will unemployed like the scores indian youth just that this unemployed youth will little old",
+      "true_label": -1,
+      "true_name": "Negative",
+      "model_pred": 1,
+      "model_name": "Positive",
+      "api_pred": 1,
+      "api_name": "Positive",
+      "model_correct": false,
+      "api_correct": false,
+      "model_api_match": true
+    },
+    {
+      "text": "this might boring for some but have always been curious about this from north india and winters here temperatures drop around which most feel too cold but consi",
+      "true_label": -1,
+      "true_name": "Negative",
+      "model_pred": 1,
+      "model_name": "Positive",
+      "api_pred": 1,
+      "api_name": "Positive",
+      "model_correct": false,
+      "api_correct": false,
+      "model_api_match": true
+    },
+    {
+      "text": "wow are you actually fucking kidding now let ask and try actually answer this time are you saying modi and the bjp are not far right are you saying but pakistan",
+      "true_label": -1,
+      "true_name": "Negative",
+      "model_pred": 1,
+      "model_name": "Positive",
+      "api_pred": 1,
+      "api_name": "Positive",
+      "model_correct": false,
+      "api_correct": false,
+      "model_api_match": true
+    },
+    {
+      "text": "you must have little shame while saying thisgo and learn some basic about how know the factfull family modi very normal life and not dynasty politics making bil",
+      "true_label": 1,
+      "true_name": "Positive",
+      "model_pred": -1,
+      "model_name": "Negative",
+      "api_pred": -1,
+      "api_name": "Negative",
+      "model_correct": false,
+      "api_correct": false,
+      "model_api_match": true
+    },
+    {
+      "text": "modi came from humble background too fact modi the only prime minister after lal bahadur shastri have seen lived poverty",
+      "true_label": -1,
+      "true_name": "Negative",
+      "model_pred": 0,
+      "model_name": "Neutral",
+      "api_pred": 0,
+      "api_name": "Neutral",
+      "model_correct": false,
+      "api_correct": false,
+      "model_api_match": true
+    },
+    {
+      "text": "sitting some dimly lit office some xyz department sir while you were typing that statement has already been transferred from xyz abc department",
+      "true_label": 1,
+      "true_name": "Positive",
+      "model_pred": 0,
+      "model_name": "Neutral",
+      "api_pred": 0,
+      "api_name": "Neutral",
+      "model_correct": false,
+      "api_correct": false,
+      "model_api_match": true
+    },
+    {
+      "text": "the way what action you took against your police who burnt over muslim houses meerath and they forced people burnt side locking houses modis orders terrorist in",
+      "true_label": -1,
+      "true_name": "Negative",
+      "model_pred": 1,
+      "model_name": "Positive",
+      "api_pred": 1,
+      "api_name": "Positive",
+      "model_correct": false,
+      "api_correct": false,
+      "model_api_match": true
+    },
+    {
+      "text": "hope the replies all the slaves have made things clear its sheer waste time and money explain the laudable work done narendra modi",
+      "true_label": -1,
+      "true_name": "Negative",
+      "model_pred": 1,
+      "model_name": "Positive",
+      "api_pred": 1,
+      "api_name": "Positive",
+      "model_correct": false,
+      "api_correct": false,
+      "model_api_match": true
+    },
+    {
+      "text": "you are blaming opening education college and not incompetent modi ability create jobs woh",
+      "true_label": 1,
+      "true_name": "Positive",
+      "model_pred": -1,
+      "model_name": "Negative",
+      "api_pred": -1,
+      "api_name": "Negative",
+      "model_correct": false,
+      "api_correct": false,
+      "model_api_match": true
+    },
+    {
+      "text": "another modi product effective for trap either vote bhakt both are same because both have equal sence humor",
+      "true_label": 1,
+      "true_name": "Positive",
+      "model_pred": 0,
+      "model_name": "Neutral",
+      "api_pred": 0,
+      "api_name": "Neutral",
+      "model_correct": false,
+      "api_correct": false,
+      "model_api_match": true
+    },
+    {
+      "text": "listen his arnab interview candidly explained everything chowkidar spirit trusteeship doctormodi hateryou dont understand with your black materunfortunately",
+      "true_label": 1,
+      "true_name": "Positive",
+      "model_pred": -1,
+      "model_name": "Negative",
+      "api_pred": -1,
+      "api_name": "Negative",
+      "model_correct": false,
+      "api_correct": false,
+      "model_api_match": true
+    },
+    {
+      "text": "one more achievement modi all thieves are coming together face modi now see real faces called regional party leaders these people abused themselves now just for",
+      "true_label": -1,
+      "true_name": "Negative",
+      "model_pred": 1,
+      "model_name": "Positive",
+      "api_pred": 1,
+      "api_name": "Positive",
+      "model_correct": false,
+      "api_correct": false,
+      "model_api_match": true
+    }
+  ],
+  "special_tests": [
+    {
+      "case": "emoji_positive",
+      "input": "I love this so much 😍🔥",
+      "expected": 1,
+      "cleaned": "i love this so much",
+      "emoji_removed": true,
+      "model_raw": {
+        "value": 1,
+        "name": "Positive"
+      },
+      "model_clean": {
+        "value": 1,
+        "name": "Positive"
+      },
+      "preprocessing_changes_prediction": false,
+      "api": {
+        "value": 1,
+        "name": "Positive"
+      },
+      "api_matches_model_clean": true,
+      "model_clean_correct": true,
+      "model_raw_correct": true
+    },
+    {
+      "case": "emoji_negative",
+      "input": "This is awful 😡💔",
+      "expected": -1,
+      "cleaned": "this is awful",
+      "emoji_removed": true,
+      "model_raw": {
+        "value": 0,
+        "name": "Neutral"
+      },
+      "model_clean": {
+        "value": 0,
+        "name": "Neutral"
+      },
+      "preprocessing_changes_prediction": false,
+      "api": {
+        "value": 0,
+        "name": "Neutral"
+      },
+      "api_matches_model_clean": true,
+      "model_clean_correct": false,
+      "model_raw_correct": false
+    },
+    {
+      "case": "hashtag",
+      "input": "Great day today #happy #blessed",
+      "expected": 1,
+      "cleaned": "great day today happy blessed",
+      "emoji_removed": false,
+      "model_raw": {
+        "value": 1,
+        "name": "Positive"
+      },
+      "model_clean": {
+        "value": 1,
+        "name": "Positive"
+      },
+      "preprocessing_changes_prediction": false,
+      "api": {
+        "value": 1,
+        "name": "Positive"
+      },
+      "api_matches_model_clean": true,
+      "model_clean_correct": true,
+      "model_raw_correct": true
+    },
+    {
+      "case": "mention",
+      "input": "@john thanks for the amazing help!",
+      "expected": 1,
+      "cleaned": "thanks for the amazing help",
+      "emoji_removed": false,
+      "model_raw": {
+        "value": 1,
+        "name": "Positive"
+      },
+      "model_clean": {
+        "value": 1,
+        "name": "Positive"
+      },
+      "preprocessing_changes_prediction": false,
+      "api": {
+        "value": 1,
+        "name": "Positive"
+      },
+      "api_matches_model_clean": true,
+      "model_clean_correct": true,
+      "model_raw_correct": true
+    },
+    {
+      "case": "url",
+      "input": "Check this out https://example.com/product it is terrible",
+      "expected": -1,
+      "cleaned": "check this out it is terrible",
+      "emoji_removed": false,
+      "model_raw": {
+        "value": -1,
+        "name": "Negative"
+      },
+      "model_clean": {
+        "value": -1,
+        "name": "Negative"
+      },
+      "preprocessing_changes_prediction": false,
+      "api": {
+        "value": -1,
+        "name": "Negative"
+      },
+      "api_matches_model_clean": true,
+      "model_clean_correct": true,
+      "model_raw_correct": true
+    },
+    {
+      "case": "empty",
+      "input": "   ",
+      "expected": null,
+      "api": {
+        "error": 400,
+        "detail": "{\"detail\":\"Text cannot be empty\"}"
+      },
+      "note": "Empty text should be rejected by API (400)"
+    },
+    {
+      "case": "long_text",
+      "input": "good good good good good good good good good good good good good good good good good good good good good good good good ",
+      "expected": null,
+      "cleaned": "good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good",
+      "emoji_removed": false,
+      "model_raw": {
+        "value": 1,
+        "name": "Positive"
+      },
+      "model_clean": {
+        "value": 1,
+        "name": "Positive"
+      },
+      "preprocessing_changes_prediction": false,
+      "api": {
+        "value": 1,
+        "name": "Positive"
+      },
+      "api_matches_model_clean": true
+    },
+    {
+      "case": "typo",
+      "input": "I luv this produkt it is amaizing",
+      "expected": 1,
+      "cleaned": "i luv this produkt it is amaizing",
+      "emoji_removed": false,
+      "model_raw": {
+        "value": 0,
+        "name": "Neutral"
+      },
+      "model_clean": {
+        "value": 0,
+        "name": "Neutral"
+      },
+      "preprocessing_changes_prediction": false,
+      "api": {
+        "value": 0,
+        "name": "Neutral"
+      },
+      "api_matches_model_clean": true,
+      "model_clean_correct": false,
+      "model_raw_correct": false
+    },
+    {
+      "case": "sarcasm",
+      "input": "Oh great, another meeting that could have been an email",
+      "expected": -1,
+      "cleaned": "oh great another meeting that could have been an email",
+      "emoji_removed": false,
+      "model_raw": {
+        "value": 1,
+        "name": "Positive"
+      },
+      "model_clean": {
+        "value": 1,
+        "name": "Positive"
+      },
+      "preprocessing_changes_prediction": false,
+      "api": {
+        "value": 1,
+        "name": "Positive"
+      },
+      "api_matches_model_clean": true,
+      "model_clean_correct": false,
+      "model_raw_correct": false
+    },
+    {
+      "case": "mixed_noise",
+      "input": "@user #fail http://x.com Worst experience ever!!! 😤",
+      "expected": -1,
+      "cleaned": "fail worst experience ever",
+      "emoji_removed": true,
+      "model_raw": {
+        "value": -1,
+        "name": "Negative"
+      },
+      "model_clean": {
+        "value": -1,
+        "name": "Negative"
+      },
+      "preprocessing_changes_prediction": false,
+      "api": {
+        "value": -1,
+        "name": "Negative"
+      },
+      "api_matches_model_clean": true,
+      "model_clean_correct": true,
+      "model_raw_correct": true
+    }
+  ],
+  "preprocessing_consistency": {
+    "training_uses_clean_text": true,
+    "clean_text_function": "preprocessing.clean_text.clean_text",
+    "api_applies_clean_text_before_predict": true,
+    "model_predict_applies_clean_text": false,
+    "sample_input": "I LOVE this! 😍 @user #happy https://test.com",
+    "sample_cleaned": "i love this happy",
+    "emojis_stripped": true,
+    "hashtags_removed": true,
+    "mentions_removed": true,
+    "urls_removed": true,
+    "note": "Training data is cleaned with clean_text(); inference must use the same function."
+  },
+  "conclusion": {
+    "chatbot_works_correctly": true,
+    "accuracy": 0.93,
+    "f1_weighted": 0.9298755093311721,
+    "main_issues": [
+      "Emojis are removed during clean_text() via ASCII encoding — sentiment signal from emojis is lost."
+    ],
+    "recommendations": [
+      "Map common emojis to words before cleaning, or use a model that supports Unicode/emojis.",
+      "Retrain periodically with user feedback from misclassified examples.",
+      "Add confidence scores (predict_proba/decision_function) to flag uncertain predictions.",
+      "Monitor class balance in production vs training distribution."
+    ]
+  }
+}
