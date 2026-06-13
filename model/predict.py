@@ -1,4 +1,4 @@
-﻿"""
+"""
 Prediction module for the TF-IDF sentiment model.
 """
 

@@ -207,6 +207,9 @@ def get_db_client() -> MongoDBClient:
     if _db_client is None:
         _db_client = MongoDBClient()
         _db_client.connect()
+    elif _db_client.collection is None or _db_client.db is None:
+        # Retry connection if previous attempt failed
+        _db_client.connect()
 
     return _db_client
 

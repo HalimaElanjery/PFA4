@@ -1,19 +1,22 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import './App.css';
-import PredictionForm from './components/PredictionForm';
-import StatisticsChart from './components/StatisticsChart';
-import PredictionsList from './components/PredictionsList';
-import RealtimeChart from './components/RealtimeChart';
-import MetricCard from './components/MetricCard';
+import SentimentDashboard from './components/SentimentDashboard';
+import BulkAnalysis from './pages/BulkAnalysis';
+import Analytics from './pages/Analytics';
 import { fetchPredictions, fetchStats, fetchTrend } from './api/sentimentService';
 import { upsertPredictions } from './utils/predictions';
 
 function App() {
+  const [activeTab, setActiveTab] = useState('dashboard'); // 'dashboard', 'bulk', 'analytics'
   const [predictions, setPredictions] = useState([]);
   const [stats, setStats] = useState({ Positive: 0, Neutral: 0, Negative: 0, total: 0 });
   const [trend, setTrend] = useState([]);
   const [error, setError] = useState(null);
   const [statusMessage, setStatusMessage] = useState('Chargement en cours...');
+  
+  // Real-time WebSocket progress state for bulk analyses
+  const [bulkProgress, setBulkProgress] = useState(null);
+
   const wsRef = useRef(null);
   const reconnectTimeout = useRef(null);
   const retryCount = useRef(0);
@@ -76,11 +79,25 @@ function App() {
     socket.onmessage = (event) => {
       try {
         const message = JSON.parse(event.data);
+        
+        // Single predictions
         if (message.type === 'prediction' && message.payload) {
           addPrediction(message.payload);
         }
+        
+        // General Statistics updates
         if (message.type === 'stats' && message.payload) {
           setStats(message.payload);
+        }
+
+        // Bulk Analysis progress
+        if (message.type === 'bulk_progress' && message.payload) {
+          setBulkProgress(message.payload);
+        }
+
+        // Bulk Analysis completion
+        if (message.type === 'bulk_completed' && message.payload) {
+          setBulkProgress(message.payload);
         }
       } catch (err) {
         console.error('WebSocket message parse error:', err);
@@ -135,53 +152,96 @@ function App() {
   }, [connectWebSocket, loadPredictions, loadStats, loadTrend]);
 
   return (
-    <div className="App min-h-screen bg-slate-50 text-slate-900">
-      <header className="bg-slate-900 py-10 text-white shadow-lg">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <h1 className="text-4xl font-semibold">Dashboard Sentiment Temps réel</h1>
-          <p className="mt-3 max-w-2xl text-slate-300">
-            Analyse de texte, stockage MongoDB et suivi temps réel via WebSocket.
-          </p>
+    <div className="App min-h-screen bg-slate-50 text-slate-900 pb-12">
+      <header className="bg-slate-900 py-8 text-white shadow-md">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-extrabold tracking-tight">Plateforme Intelligente d'Analyse de Sentiment</h1>
+            <p className="mt-2 text-sm text-slate-350">
+              Traitement NLP, modélisation supervisée (TF-IDF + ML), XAI et analytics en temps réel.
+            </p>
+          </div>
+          
+          <div className="rounded-2xl border border-slate-700 bg-slate-800/80 px-5 py-3 shadow-inner min-w-[200px]">
+            <p className="text-2xs font-bold text-slate-400 uppercase tracking-wider">Statut du WebSocket</p>
+            <div className="mt-1 flex items-center gap-2">
+              <span className={`h-2.5 w-2.5 rounded-full ${statusMessage.includes('active') ? 'bg-emerald-400 animate-pulse' : 'bg-rose-500'}`}></span>
+              <span className="text-xs font-bold text-slate-200">{statusMessage}</span>
+            </div>
+          </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-6 py-10 lg:px-8">
-        <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h2 className="text-2xl font-semibold text-slate-900">Vue d'ensemble</h2>
-            <p className="text-slate-500">Dernières prédictions et indicateurs de sentiment.</p>
-          </div>
-          <div className="rounded-3xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
-            <p className="text-sm text-slate-500">Statut WebSocket</p>
-            <p className="mt-1 text-base font-medium text-slate-900">{statusMessage}</p>
+      {/* Tabs navigation bar */}
+      <nav className="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="flex gap-1 h-14 items-center">
+            <button
+              onClick={() => setActiveTab('dashboard')}
+              className={`h-full px-5 text-sm font-bold transition-all border-b-2 flex items-center gap-2 ${
+                activeTab === 'dashboard'
+                  ? 'border-slate-900 text-slate-950 bg-slate-50/50'
+                  : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50/30'
+              }`}
+            >
+              🔎 Analyse Unitaire
+            </button>
+            
+            <button
+              onClick={() => setActiveTab('bulk')}
+              className={`h-full px-5 text-sm font-bold transition-all border-b-2 flex items-center gap-2 ${
+                activeTab === 'bulk'
+                  ? 'border-slate-900 text-slate-950 bg-slate-50/50'
+                  : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50/30'
+              }`}
+            >
+              📥 Analyse Massive (Bulk)
+            </button>
+            
+            <button
+              onClick={() => setActiveTab('analytics')}
+              className={`h-full px-5 text-sm font-bold transition-all border-b-2 flex items-center gap-2 ${
+                activeTab === 'analytics'
+                  ? 'border-slate-900 text-slate-950 bg-slate-50/50'
+                  : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50/30'
+              }`}
+            >
+              📊 Analytics & BI
+            </button>
           </div>
         </div>
+      </nav>
 
-        {error && <div className="mb-6 rounded-3xl border border-red-200 bg-red-50 p-4 text-red-700 shadow-sm">{error}</div>}
+      <main className="mx-auto max-w-7xl px-6 py-8 lg:px-8">
+        {activeTab === 'dashboard' && (
+          <SentimentDashboard
+            predictions={predictions}
+            stats={stats}
+            trend={trend}
+            onPrediction={handlePrediction}
+            onRefresh={loadPredictions}
+            error={error}
+          />
+        )}
 
-        <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
-          <div className="space-y-6">
-            <PredictionForm onPrediction={handlePrediction} />
+        {activeTab === 'bulk' && (
+          <BulkAnalysis
+            wsProgress={bulkProgress}
+            onRefreshGlobalStats={() => {
+              loadStats();
+              loadTrend();
+            }}
+          />
+        )}
 
-            <div className="grid gap-4 sm:grid-cols-3">
-              <MetricCard label="Total" value={stats.total || 0} accent="" />
-              <MetricCard label="Positifs" value={stats.Positive || 0} accent="" />
-              <MetricCard label="Négatifs" value={stats.Negative || 0} accent="" />
-            </div>
-
-            <RealtimeChart data={trend} />
-          </div>
-
-          <div className="space-y-6">
-            <StatisticsChart stats={stats} />
-            <PredictionsList predictions={predictions} onRefresh={loadPredictions} />
-          </div>
-        </div>
+        {activeTab === 'analytics' && (
+          <Analytics />
+        )}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-6">
-        <div className="mx-auto max-w-7xl px-6 text-center text-sm text-slate-500 lg:px-8">
-          Backend FastAPI • MongoDB • Réel via WebSocket • React + Tailwind
+      <footer className="border-t border-slate-200 bg-white py-6 mt-12">
+        <div className="mx-auto max-w-7xl px-6 text-center text-xs font-semibold text-slate-500 lg:px-8">
+          Projet de Fin d'Études • FastAPI Backend • MongoDB Persistance • WebSockets Temps Réel • React + Tailwind CSS
         </div>
       </footer>
     </div>
