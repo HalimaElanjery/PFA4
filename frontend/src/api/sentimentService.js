@@ -25,15 +25,25 @@ export async function fetchTrend(days = 7) {
 }
 
 export async function submitPrediction(text) {
+  // Debug logs to help trace 400 errors when sending emojis
+  const payload = { text };
+  console.log('submitPrediction -> API_URL', API_URL);
+  console.log('submitPrediction -> payload', payload);
+
   const response = await fetch(`${API_URL}/predict`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ text }),
+    body: JSON.stringify(payload),
   });
   if (!response.ok) {
-    const error = await response.json().catch(() => null);
+    // Try to log full response body for easier debugging
+    const text = await response.text().catch(() => null);
+    console.error('submitPrediction -> non-ok response', response.status, text);
+    const error = text ? (() => {
+      try { return JSON.parse(text); } catch { return { detail: text }; }
+    })() : null;
     throw new Error(error?.detail || 'Prediction failed');
   }
   return response.json();
@@ -73,6 +83,35 @@ export async function fetchModelComparison() {
   const response = await fetch(`${API_URL}/evaluation/compare`);
   if (!response.ok) {
     throw new Error('Unable to load model comparison');
+  }
+  return response.json();
+}
+
+export async function setActiveModel(model) {
+  const response = await fetch(`${API_URL}/model/select`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ model }),
+  });
+  if (!response.ok) {
+    const err = await response.json().catch(() => null);
+    throw new Error(err?.detail || 'Failed to set model');
+  }
+  return response.json();
+}
+
+export async function getModelStatus() {
+  const response = await fetch(`${API_URL}/model/status`);
+  if (!response.ok) {
+    throw new Error('Unable to load model status');
+  }
+  return response.json();
+}
+
+export async function fetchModelCounts() {
+  const response = await fetch(`${API_URL}/stats/models`);
+  if (!response.ok) {
+    throw new Error('Unable to load model counts');
   }
   return response.json();
 }

@@ -119,6 +119,57 @@ class MongoDBClient:
             logger.error("Error getting stats: %s", exc)
             return {"Positive": 0, "Neutral": 0, "Negative": 0, "total": 0}
 
+    def get_sentiment_stats_by_language(self) -> Dict:
+        """Get sentiment distribution counts grouped by detected language."""
+        if self.collection is None:
+            return {}
+
+        try:
+            pipeline = [
+                {
+                    "$group": {
+                        "_id": {"language": {"$ifNull": ["$language", "und"]}, "sentiment": "$sentiment"},
+                        "count": {"$sum": 1},
+                    }
+                }
+            ]
+
+            rows = list(self.collection.aggregate(pipeline))
+            lang_map = {}
+            for row in rows:
+                lang = row["_id"]["language"]
+                sentiment = row["_id"]["sentiment"]
+                count = row["count"]
+                if lang not in lang_map:
+                    lang_map[lang] = {"Positive": 0, "Neutral": 0, "Negative": 0, "total": 0}
+                if sentiment in lang_map[lang]:
+                    lang_map[lang][sentiment] = count
+                    lang_map[lang]["total"] += count
+
+            return lang_map
+        except Exception as exc:
+            logger.error("Error getting stats by language: %s", exc)
+            return {}
+
+    def get_prediction_counts_by_model(self) -> Dict:
+        """Return counts of predictions grouped by model_used."""
+        if self.collection is None:
+            return {}
+
+        try:
+            pipeline = [
+                {"$group": {"_id": {"model": {"$ifNull": ["$model_used", "unknown"]}}, "count": {"$sum": 1}}}
+            ]
+            rows = list(self.collection.aggregate(pipeline))
+            out = {}
+            for row in rows:
+                model = row["_id"]["model"]
+                out[model] = row["count"]
+            return out
+        except Exception as exc:
+            logger.error("Error getting counts by model: %s", exc)
+            return {}
+
     def delete_old_predictions(self, days: int = 30) -> int:
         """Delete predictions older than specified days."""
         if self.collection is None:

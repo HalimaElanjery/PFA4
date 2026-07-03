@@ -21,7 +21,7 @@ function App() {
   const reconnectTimeout = useRef(null);
   const retryCount = useRef(0);
   const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
-  const WS_URL = process.env.REACT_APP_WS_URL || API_URL.replace(/^http/, 'ws') + '/ws';
+  const WS_URL = process.env.REACT_APP_WS_URL || (process.env.REACT_APP_API_URL ? process.env.REACT_APP_API_URL.replace(/^http/, 'ws') + '/ws' : 'ws://localhost:8000/ws');
   const MAX_RECONNECTS = 5;
 
   const loadPredictions = useCallback(async () => {

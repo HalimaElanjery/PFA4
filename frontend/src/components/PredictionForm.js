@@ -85,6 +85,9 @@ function PredictionForm({ onPrediction }) {
               {result.sentiment === 'Positive' ? 'Positif' : result.sentiment === 'Negative' ? 'Négatif' : 'Neutre'}
             </span>
             <span className="text-xs font-medium text-slate-500">{new Date(result.timestamp).toLocaleString()}</span>
+            {result.language && (
+              <span className="ml-2 rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-700">{formatLanguage(result.language)}</span>
+            )}
           </div>
 
           {/* Explainable AI (XAI) block */}
@@ -118,6 +121,12 @@ function PredictionForm({ onPrediction }) {
       )}
     </div>
   );
+}
+
+function formatLanguage(lang) {
+  if (!lang) return 'und';
+  const map = { en: 'English', fr: 'Français', ar: 'Arabic', darija: 'Darija', es: 'Español', de: 'Deutsch', it: 'Italiano', pt: 'Português', tr: 'Türkçe' };
+  return map[lang] || lang;
 }
 
 export default PredictionForm;

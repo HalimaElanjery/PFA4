@@ -11,7 +11,7 @@ import pandas as pd
 from sklearn.metrics import accuracy_score, confusion_matrix, precision_recall_fscore_support
 
 try:
-    from ..preprocessing.clean_text import clean_text
+    from preprocessing.clean_text import clean_text
 except ImportError:
     from preprocessing.clean_text import clean_text
 

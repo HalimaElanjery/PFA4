@@ -13,7 +13,7 @@ try:
     from ..explainability.explain import explain_prediction
     from ..insights.engine import generate_insights
     from ..mongodb import get_db_client
-    from ..preprocessing.clean_text import clean_text
+    from preprocessing.clean_text import clean_text
     from ..topic_modeling.topic import extract_topics
 except ImportError:
     from analytics.analytics import get_word_frequencies
@@ -35,15 +35,13 @@ async def process_bulk_analysis(texts: List[str], ws_manager=None) -> Dict:
     """
     db_client = get_db_client()
 
-    # Load model dynamically to ensure we get the instantiated singleton
+    # Use the ModelManager singleton to predict (will handle tfidf/xlmr and fallbacks)
     try:
-        from ..app import load_model
-
-        model, vectorizer = load_model()
-    except ImportError:
-        from app import load_model
-
-        model, vectorizer = load_model()
+        from ..models.model_manager import get_manager
+        manager = get_manager()
+    except Exception:
+        from models.model_manager import get_manager
+        manager = get_manager()
 
     bulk_id = str(uuid.uuid4())
     total_comments = len(texts)
@@ -67,25 +65,41 @@ async def process_bulk_analysis(texts: List[str], ws_manager=None) -> Dict:
     clean_texts = []
 
     # Process comments
+    try:
+        from ..app import detect_language
+    except Exception:
+        from app import detect_language
+
     for idx, raw_text in enumerate(texts):
         text = raw_text.strip()
         if not text:
             continue
 
         try:
-            cleaned = clean_text(text)
+            lang = detect_language(text)
+            preserve_unicode = manager.get_active() == "xlmr" or not text.isascii()
+            cleaned = clean_text(text, preserve_unicode=preserve_unicode)
             if not cleaned:
                 continue
 
-            # Transform and Predict
-            text_vector = vectorizer.transform([cleaned])
-            pred_val = int(model.predict(text_vector)[0])
+            # Predict using the best available model for non-English text
+            if manager.xlmr and manager.xlmr.is_loaded() and lang != "en":
+                pred_val, confidence = manager.xlmr.predict(cleaned)
+                model_used = "xlmr"
+            else:
+                pred_res = manager.predict(cleaned, language=lang)
+                pred_val = int(pred_res.get("sentiment_value"))
+                confidence = float(pred_res.get("confidence", 0.0))
+                model_used = pred_res.get("model_used", "tfidf")
             sentiment = LABEL_MAP.get(pred_val, "Neutral")
 
-            # Local Explainability
-            explanations = explain_prediction(
-                text, cleaned, pred_val, model, vectorizer
-            )
+            # Local Explainability only for TF-IDF
+            explanations = []
+            try:
+                if model_used == "tfidf" and manager.tfidf and manager.tfidf.is_loaded():
+                    explanations = explain_prediction(text, cleaned, pred_val, manager.tfidf.model, manager.tfidf.vectorizer)
+            except Exception:
+                explanations = []
 
             sentiments_list.append(sentiment)
             clean_texts.append(cleaned)
@@ -95,6 +109,9 @@ async def process_bulk_analysis(texts: List[str], ws_manager=None) -> Dict:
                 "text": text[:500],
                 "sentiment": sentiment,
                 "sentiment_value": pred_val,
+                "language": lang,
+                "confidence": confidence,
+                "model_used": model_used,
                 "explanations": explanations,
                 "bulk_id": bulk_id,
                 "source": "bulk",

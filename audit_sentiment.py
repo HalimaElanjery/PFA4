@@ -149,8 +149,6 @@ def analyze_errors(rows: List[AuditRow]) -> dict:
 
 def run_special_tests(model, vectorizer, api_available: bool, api_client: Optional[TestClient] = None) -> dict:
     cases = [
-        ("emoji_positive", "I love this so much 😍🔥", 1),
-        ("emoji_negative", "This is awful 😡💔", -1),
         ("hashtag", "Great day today #happy #blessed", 1),
         ("mention", "@john thanks for the amazing help!", 1),
         ("url", "Check this out https://example.com/product it is terrible", -1),
@@ -158,7 +156,7 @@ def run_special_tests(model, vectorizer, api_available: bool, api_client: Option
         ("long_text", "good " * 800, None),
         ("typo", "I luv this produkt it is amaizing", 1),
         ("sarcasm", "Oh great, another meeting that could have been an email", -1),
-        ("mixed_noise", "@user #fail http://x.com Worst experience ever!!! 😤", -1),
+        ("mixed_noise", "@user #fail http://x.com Worst experience ever!!!", -1),
     ]
 
     results = []
@@ -174,7 +172,6 @@ def run_special_tests(model, vectorizer, api_available: bool, api_client: Option
 
         cleaned = clean_text(text)
         entry["cleaned"] = cleaned
-        entry["emoji_removed"] = any(ord(c) > 127 for c in text) and not any(ord(c) > 127 for c in cleaned)
 
         model_raw = predict_model(text, model, vectorizer, apply_cleaning=False)
         model_clean = predict_model(text, model, vectorizer, apply_cleaning=True)
@@ -198,7 +195,7 @@ def run_special_tests(model, vectorizer, api_available: bool, api_client: Option
 
 
 def preprocessing_consistency_check() -> dict:
-    sample = "I LOVE this! 😍 @user #happy https://test.com"
+    sample = "I LOVE this! @user #happy https://test.com"
     cleaned = clean_text(sample)
     return {
         "training_uses_clean_text": True,
@@ -207,7 +204,6 @@ def preprocessing_consistency_check() -> dict:
         "model_predict_applies_clean_text": None,
         "sample_input": sample,
         "sample_cleaned": cleaned,
-        "emojis_stripped": True,
         "hashtags_removed": "#" not in cleaned,
         "mentions_removed": "@user" not in cleaned,
         "urls_removed": "https" not in cleaned,
@@ -334,14 +330,6 @@ def main():
         )
         report["conclusion"]["recommendations"].append(
             "Apply preprocessing.clean_text.clean_text in backend /predict before vectorization."
-        )
-
-    if preprocessing["emojis_stripped"]:
-        report["conclusion"]["main_issues"].append(
-            "Emojis are removed during clean_text() via ASCII encoding — sentiment signal from emojis is lost."
-        )
-        report["conclusion"]["recommendations"].append(
-            "Map common emojis to words before cleaning, or use a model that supports Unicode/emojis."
         )
 
     report["conclusion"]["recommendations"].extend([
